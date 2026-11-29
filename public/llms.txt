@@ -1,0 +1,19 @@
+# Khin Kaung San Thu Tun
+
+Portfolio: https://kaung101.github.io/
+
+Khin Kaung San Thu Tun is a Bangkok-based Computer Science graduate from King Mongkut's University of Technology Thonburi. His work focuses on data science, machine learning, computer vision, data analytics, and software engineering.
+
+## Selected work
+
+- Decoding Social Media: analysis translating student behavior data into insights about screen time, mental health, sleep, and academic performance.
+- LANPYA: a multi-agent career-planning application that creates structured learning roadmaps.
+- Burmese Mental Health Support: Burmese emotion classification and supportive response generation.
+- Helmet Detection: a computer-vision system trained with more than 14,000 labeled instances.
+- TrueTint, Voice Reminder Assistant, and Flu Shot Learning.
+
+## Profiles
+
+- GitHub: https://github.com/Kaung101
+- LinkedIn: https://www.linkedin.com/in/khinkaungsanthutun/
+- Resume: https://kaung101.github.io/CV-Khin-Kaung-San-Thu-Tun.pdf

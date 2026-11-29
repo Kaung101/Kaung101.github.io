@@ -1,18 +1,125 @@
-const groups=[
-['01A','Artificial Intelligence & Machine Learning',[
-['LANPYA','AI Career Study Planner · Agentic AI','May 2026','An AI-powered planner creating personalized learning paths from a target career, skill level, and available time.',['Designed a five-agent workflow covering concierge, coaching, course discovery, resources, and weekly planning.','Supported 10 career paths across three skill levels.'],['Agentic AI','Multi-agent systems'],[['lanpya.png','Generated nine-week DevOps learning plan']]],
-['Burmese Mental Health Support Chatbot','Personal NLP Project','March 2026','A Burmese-language, emotion-aware chatbot designed for safe, context-aware support.',['Built a dataset with 1,200+ manual and 5,000+ synthetic samples.','Achieved 90.28% mean accuracy with a BiLSTM Attention model and five-fold cross-validation.','Designed safety-first regex responses with priority ranking.'],['BiLSTM','NLP','90.28% accuracy'],[['burmese-data.png','Dataset construction'],['burmese-eda.png','Exploratory data analysis'],['burmese-accuracy.png','Model evaluation'],['burmese-response.png','Safety-first response system']]],
-['TrueTint','AI Virtual Try-On & Recommendation Platform','Aug—Nov 2025','A cosmetics recommendation and virtual try-on platform with administrative analytics.',['Built React interfaces, backend services, MediaPipe processing, and cloud integrations.','Fine-tuned YOLOv8 with 5,000 images, reaching 91% accuracy for oblong faces.'],['React','YOLOv8','Google Cloud'],[['truetint-instruction.png','Guided preparation'],['truetint-face.png','Face-shape guidance'],['truetint-skin.png','Foundation matching'],['truetint-admin.png','Admin analytics']]],
-['Voice-Activated Reminder','For Senior Citizens · NLP Project','December 2025','A voice assistant that interprets natural reminders despite speech-recognition errors.',['Combined Whisper with a fine-tuned Qwen3 model.','Built a 3,200-sample augmented dataset and applied LoRA fine-tuning.'],['Whisper','Qwen3','LoRA'],[['voice-workflow.png','System workflow'],['voice-base.png','Baseline evaluation'],['voice-fine.png','Fine-tuned evaluation']]],
-['Helmet Detection','Computer Vision Project','November 2024','A YOLOv11 video system identifying motorcycle riders with and without helmets.',['Trained on more than 14,000 labeled instances.','Used Label Studio, augmentation, Adam optimization, and iterative tuning.'],['YOLOv11','Label Studio'],[['helmet-pipeline.png','Detection pipeline'],['helmet-training.png','Model training'],['helmet-matrix.png','Model evaluation']]]]],
-['01B','Data Science & Analytics',[
-['Social Media Analytics Dashboard','Individual Data Visualization Project','April 2026','An interactive dashboard exploring relationships between social-media use, mental health, sleep, and academic performance.',['Cleaned and aggregated 1,700+ student records.','Identified a four-hour usage threshold associated with reduced mental-health and sleep scores.'],['Apache Superset','Data visualization'],[['social-1.png','Research questions'],['social-data.png','Dataset overview'],['social-2.png','Positive-impact analysis'],['social-3.png','Negative-impact analysis'],['social-insights.png','Key insights']]],
-['Flu Shot Learning','Vaccine Uptake Prediction','April 2025','Models predicting H1N1 and seasonal influenza vaccine uptake from healthcare survey data.',['Prepared 26,707 responses with imputation, encoding, feature engineering, and imbalance handling.','Optimized LightGBM with Optuna and achieved 0.8632 ROC-AUC.'],['LightGBM','Optuna','ROC-AUC 0.8632'],[['flu-accuracy.png','Final result'],['flu-learnings.png','Model improvements']]],
-['Store Sales Forecasting','Data Science Project','November 2024','Time-series models predicting store sales from historical competition data.',['Engineered date and categorical features and handled missing values.','Compared Random Forest Regressor with Linear Regression.'],['Time series','Random Forest'],[['store-1.png','Competition score'],['store-2.png','Model comparison'],['store-learnings.png','Project learnings']]]]],
-['01C','Software Projects',[
-['GuidedUp','Booking & Service Management Platform','June 2026','A full-stack booking platform with accounts, listings, reservations, availability rules, and admin workflows.',['Built authenticated REST APIs with validation and booking-rule enforcement.','Led planning through implementation, testing, documentation, and deployment.'],['Node.js','Express','REST APIs'],[]],
-['Harmoni','Mobile Booking Application','2024','An Agile team project supporting authentication, bookings, profiles, settings, and QR-code flows.',['Integrated and tested mobile-to-backend REST APIs.','Investigated issues and improved user flows before delivery.'],['Mobile','Agile','Testing'],[]],
-['LOOP','Upcycling Artist Finder App · 3-Person Project','2024','A mobile app connecting users with upcycling artists to give unwanted items a useful second life.',['Led the team through the Agile software development lifecycle.','Built in-app messaging between users and upcycling artists.'],['Flutter','Firebase','Firebase Storage'],[['loop.png','Product identity'],['loop-slogan.png','Product vision']]]]]];
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-document.querySelector('#projects').innerHTML=groups.map(([n,g,items])=>`<section class="group"><div class="group-title"><span>${n}</span><h3>${g}</h3><b>${String(items.length).padStart(2,'0')} projects</b></div><div class="cards">${items.map((p,i)=>`<details><summary><span>${String(i+1).padStart(2,'0')}</span><div><strong>${p[0]}</strong><small>${p[1]}</small></div><time>${p[2]}</time><i>+</i></summary><div class="details"><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p[5].map(x=>`<span>${x}</span>`).join('')}</div>${p[6].length?`<div class="gallery">${p[6].map(([src,cap])=>`<figure><a href="./projects/${src}" target="_blank"><img src="./projects/${src}" alt="${esc(cap)}" loading="lazy"></a><figcaption>${cap} <small>View full size ↗</small></figcaption></figure>`).join('')}</div>`:''}</div></details>`).join('')}</div></section>`).join('');
-document.querySelector('#year').textContent=new Date().getFullYear();
+import Chart from 'chart.js/auto';
+
+const projects = [
+  {
+    number: '01', title: 'Decoding Social Media', type: 'Data science · Analytics', year: '2026', color: 'blue',
+    image: 'social-insights.png', alt: 'Key insights from the social media analytics study',
+    summary: 'An analytical study translating student behavior data into meaningful insights about screen time, mental health, sleep, and academic performance.',
+    impact: ['1,705 student records', '11 behavioral variables', '4-hour usage threshold'],
+    stack: ['Python', 'Data Analysis', 'Apache Superset', 'Data Storytelling']
+  },
+  {
+    number: '02', title: 'LANPYA', type: 'Intelligent systems', year: '2026', color: 'yellow',
+    image: 'lanpya.png', alt: 'Generated nine-week DevOps learning plan',
+    summary: 'A multi-agent career planner that turns a target role, current skill level, and available time into a structured learning roadmap.',
+    impact: ['5 specialized agents', '10 technology career paths', '3 skill levels'],
+    stack: ['Agentic AI', 'Multi-agent systems', 'LLMs']
+  },
+  {
+    number: '03', title: 'Burmese Mental Health Support', type: 'NLP · Personal project', year: '2026', color: 'pink',
+    image: 'burmese-response.png', alt: 'Safety-first Burmese chatbot response system',
+    summary: 'An emotion-aware Burmese chatbot combining deep learning with priority-ranked safety rules for context-aware support.',
+    impact: ['90.28% mean accuracy', '6,200+ training samples', '5-fold cross-validation'],
+    stack: ['BiLSTM + Attention', 'NLP', 'Gemini API']
+  },
+  {
+    number: '04', title: 'TrueTint', type: 'Computer vision · Senior project', year: '2025', color: 'purple',
+    image: 'truetint-face.png', alt: 'TrueTint face-shape guidance interface',
+    summary: 'A virtual cosmetics try-on and recommendation platform with computer vision, responsive customer experiences, and admin analytics.',
+    impact: ['5,000 labeled images', '91% oblong-face accuracy', 'Deployed on Google Cloud'],
+    stack: ['React', 'YOLOv8', 'MediaPipe', 'GCP']
+  },
+  {
+    number: '05', title: 'Voice Reminder Assistant', type: 'NLP · Individual project', year: '2025', color: 'green',
+    image: 'voice-workflow.png', alt: 'Voice reminder assistant system workflow',
+    summary: 'A senior-friendly voice assistant that understands natural reminders even when speech recognition introduces errors.',
+    impact: ['3,200-sample dataset', 'LoRA fine-tuning', 'Speech-error robustness'],
+    stack: ['Whisper', 'Qwen3', 'LoRA']
+  },
+  {
+    number: '06', title: 'Helmet Detection', type: 'Computer vision', year: '2024', color: 'orange',
+    image: 'helmet-matrix.png', alt: 'Helmet detection model evaluation matrix',
+    summary: 'A video detection system that identifies motorcycle riders with and without helmets using an iteratively tuned vision model.',
+    impact: ['14K+ labeled instances', '36 training iterations', 'Semi-automatic annotation'],
+    stack: ['YOLOv11', 'Label Studio', 'Computer Vision']
+  },
+  {
+    number: '07', title: 'Flu Shot Learning', type: 'Predictive analytics', year: '2025', color: 'pink',
+    image: 'flu-accuracy.png', alt: 'Flu vaccine model competition result',
+    summary: 'A vaccine-uptake prediction pipeline covering imputation, feature engineering, imbalance handling, model comparison, and optimization.',
+    impact: ['26,707 respondents', '0.8632 ROC-AUC', 'Optuna optimization'],
+    stack: ['LightGBM', 'XGBoost', 'CatBoost', 'SMOTE']
+  }
+];
+
+const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+document.querySelector('#projects').innerHTML = projects.map((project) => `
+  <article class="project-card ${project.color}">
+    <div class="project-top"><span>${project.number}</span><span>${project.type}</span><span>${project.year}</span></div>
+    <div class="project-image"><img src="./projects/${project.image}" alt="${esc(project.alt)}" loading="lazy"></div>
+    <div class="project-content">
+      <h3>${project.title}</h3>
+      <p>${project.summary}</p>
+      <ul class="impact-list">${project.impact.map((item) => `<li>${item}</li>`).join('')}</ul>
+      <div class="tags">${project.stack.map((item) => `<span>${item}</span>`).join('')}</div>
+    </div>
+  </article>
+`).join('');
+
+const menuButton = document.querySelector('.menu-button');
+const nav = document.querySelector('#nav-links');
+
+menuButton.addEventListener('click', () => {
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
+  nav.classList.toggle('open', !isOpen);
+});
+
+nav.addEventListener('click', (event) => {
+  if (event.target.closest('a')) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('open');
+  }
+});
+
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+const chartCanvas = document.querySelector('#usageChart');
+if (chartCanvas) {
+  Chart.defaults.font.family = 'Manrope, Arial, sans-serif';
+  Chart.defaults.color = '#111111';
+  new Chart(chartCanvas, {
+    type: 'bar',
+    data: {
+      labels: ['0–2 hrs', '2–4 hrs', '4–6 hrs', '6–8 hrs', '8+ hrs'],
+      datasets: [{
+        label: 'Average mental-health score',
+        data: [8.0, 7.6, 6.2, 4.9, 5.1],
+        backgroundColor: '#ffd84d',
+        borderColor: '#111111',
+        borderWidth: 3,
+        borderRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 700 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#111111',
+          titleColor: '#fffdf6',
+          bodyColor: '#fffdf6',
+          displayColors: false,
+          callbacks: { label: (context) => ` Score: ${context.raw} / 10` }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { weight: 700 } }, border: { color: '#111111', width: 2 } },
+        y: { beginAtZero: true, max: 10, ticks: { stepSize: 2 }, grid: { color: '#11111122' }, border: { color: '#111111', width: 2 } }
+      }
+    }
+  });
+}

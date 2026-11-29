@@ -1,9 +1,179 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Portfolio of Khin Kaung San Thu Tun — software engineer building AI, data and web products."><title>Khin Kaung San Thu Tun — Software Engineer</title><link rel="stylesheet" href="./src/style.css"><script type="module" src="./src/main.js"></script></head><body>
-<header><a class="brand" href="#top">K<span>.</span></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav><a class="talk" href="mailto:kaungkaung1730@gmail.com">Let’s talk ↗</a></header>
-<main id="top"><section class="hero"><p class="kicker"><i></i> Available for opportunities</p><h1>I turn complex ideas into <em>useful digital products.</em></h1><figure class="portrait"><span></span><img src="./kaung-portrait.png" alt="Illustrated portrait of Khin Kaung San Thu Tun working on a laptop"></figure><div class="intro"><p>Software engineer and computer science graduate working across AI, data, and full-stack development — from first question to shipped solution.</p><a href="#work">Explore<br>my work ↓</a></div></section>
-<div class="strip"><span>AI / ML</span><i></i><span>Product thinking</span><i></i><span>Full-stack</span><i></i><span>Data</span></div>
-<section class="section" id="work"><p class="eyebrow">01 — Selected work</p><h2>Projects with purpose.</h2><div id="projects"></div></section>
-<section class="about section" id="about"><div><p class="eyebrow">02 — About</p><h2>Curious by nature.<br><em>Practical by design.</em></h2></div><div><p>I enjoy the whole product journey: understanding the real problem, preparing data, shaping the interface, building the system, testing it, and learning from what happens next.</p><p>I’m at my best where engineering and product thinking meet — collaborating across disciplines, making complex ideas clear, and taking ownership through delivery.</p><a href="./Khin-Kaung-San-Thu-Tun-CV.pdf" download>Download résumé ↓</a></div></section>
-<section class="section" id="experience"><p class="eyebrow">03 — Experience</p><h2>Learning by building.</h2><div class="timeline"><article><b>2025 · Taiwan</b><h3>Research Intern</h3><p>Yuan Ze University · Computer Science & Engineering Lab</p></article><article><b>2021—22 · Myanmar</b><h3>Software Engineer Intern</h3><p>SUNY Digital E-commerce</p></article><article><b>2022—26 · Bangkok</b><h3>B.Sc. Computer Science</h3><p>King Mongkut’s University of Technology Thonburi</p></article></div></section>
-<section class="contact section"><p class="eyebrow">04 — Let’s connect</p><h2>Have a problem worth solving?</h2><a class="email" href="mailto:kaungkaung1730@gmail.com">Tell me about it ↗</a><div class="social"><p>Based in Bangkok, Thailand<br>Open to opportunities worldwide</p><div><a href="https://www.linkedin.com/in/khinkaungsanthutun/" target="_blank">LinkedIn ↗</a><a href="https://github.com/Kaung101" target="_blank">GitHub ↗</a><a href="https://www.kaggle.com/khinkaungsanthutun" target="_blank">Kaggle ↗</a><a href="mailto:kaungkaung1730@gmail.com">Email ↗</a></div></div></section></main><footer>© <span id="year"></span> Khin Kaung San Thu Tun <a href="#top">Back to top ↑</a></footer>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Khin Kaung San Thu Tun — data science, machine learning, computer vision, and software engineering.">
+  <meta name="author" content="Khin Kaung San Thu Tun">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kaung101.github.io/">
+  <meta property="og:title" content="Khin Kaung San Thu Tun — Data Science & Software Engineering">
+  <meta property="og:description" content="Data science, machine learning, computer vision, and software projects built to solve real problems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaung101.github.io/">
+  <meta property="og:image" content="https://kaung101.github.io/kaung-portrait.png">
+  <meta property="og:site_name" content="Khin Kaung San Thu Tun — Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Khin Kaung San Thu Tun — Data Science & Software Engineering">
+  <meta name="twitter:description" content="Data science, machine learning, computer vision, and software projects built to solve real problems.">
+  <meta name="twitter:image" content="https://kaung101.github.io/kaung-portrait.png">
+  <title>Khin Kaung San Thu Tun — Data Science & Software Engineering</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Khin Kaung San Thu Tun",
+      "url": "https://kaung101.github.io/",
+      "image": "https://kaung101.github.io/kaung-portrait.png",
+      "jobTitle": "Data Scientist and Software Engineer",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "King Mongkut's University of Technology Thonburi"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Bangkok, Thailand"
+      },
+      "sameAs": [
+        "https://github.com/Kaung101",
+        "https://www.linkedin.com/in/khinkaungsanthutun/"
+      ],
+      "knowsAbout": [
+        "Data Science",
+        "Machine Learning",
+        "Computer Vision",
+        "Software Engineering",
+        "Data Analytics"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="nameplate" href="#top">Khin Kaung San Thu Tun</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="https://github.com/Kaung101" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/khinkaungsanthutun/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a class="nav-resume" href="./CV-Khin-Kaung-San-Thu-Tun.pdf" target="_blank">Resume ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="status"><span></span> Available for data, ML & software roles</p>
+        <p class="overline">Data Science · Machine Learning · Computer Vision · Software Engineering</p>
+        <h1>I turn complex problems into <em>data-driven solutions.</em></h1>
+        <p class="hero-lead"><em>From understanding problems and exploring data to uncovering insights and building intelligent solutions.</em></p>
+        <p class="hero-intro">I’m a recent Computer Science graduate from King Mongkut’s University of Technology Thonburi (KMUTT), with a focus on data science, machine learning, and software engineering. I build data-driven applications, predictive models, and computer-vision systems that turn complex problems and raw data into practical, real-world solutions.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">See selected work ↓</a>
+          <a class="button button-secondary" href="mailto:kaungkaung1730@gmail.com">Let’s talk ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Quick profile">
+        <div class="portrait-wrap"><img src="./kaung-portrait.png" alt="Illustrated portrait of Khin Kaung San Thu Tun working on a laptop"></div>
+        <div class="profile-line"><span>Focus</span><strong>Applied AI, Data Science & Intelligent Systems</strong></div>
+        <div class="profile-line"><span>Based</span><strong>Bangkok · Open worldwide</strong></div>
+        <div class="profile-line"><span>Stack</span><strong>Python · SQL · React · Node</strong></div>
+        <div class="current-focus"><span>Current focus</span><p>Exploring machine learning, computer vision, data analytics, and AI-powered application development to transform data and research into practical solutions.</p></div>
+      </aside>
+    </section>
+
+    <div class="ticker" aria-label="Core capabilities">
+      <div>Machine Learning <b>✦</b> NLP <b>✦</b> Computer Vision <b>✦</b> Data Products <b>✦</b> Full-Stack Engineering <b>✦</b></div>
+    </div>
+
+    <section class="proof section" aria-labelledby="proof-title">
+      <div class="section-heading">
+        <p class="section-number">00 / Proof</p>
+        <h2 id="proof-title">Numbers that tell the story.</h2>
+      </div>
+      <div class="proof-layout">
+        <div class="proof-grid">
+          <article><strong>90.28%</strong><p>mean accuracy for Burmese emotion classification</p></article>
+          <article><strong>14K+</strong><p>labeled instances used for helmet detection</p></article>
+          <article><strong>10</strong><p>career paths supported by a multi-agent study planner</p></article>
+        </div>
+        <article class="chart-card">
+          <div class="chart-copy"><p class="chart-label">One finding from my data work</p><h3>Mental-health scores by daily social-media usage</h3><p>Students who used social media for more than four hours a day tended to report lower mental-health scores. This shows a pattern, but it does not prove that social media caused the change.</p></div>
+          <div class="chart-wrap"><canvas id="usageChart" role="img" aria-label="Bar chart showing mental health scores declining as daily social-media usage rises"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="section-heading split-heading">
+        <div><p class="section-number">01 / Selected work</p><h2 id="work-title">Built for real use.</h2></div>
+        <p>Selected projects across agentic AI, NLP, computer vision, analytics, and full-stack product development.</p>
+      </div>
+      <div class="project-grid" id="projects"></div>
+    </section>
+
+    <section class="process section" id="process" aria-labelledby="process-title">
+      <div class="section-heading split-heading">
+        <div><p class="section-number">02 / How I work with data</p><h2 id="process-title">From a question to a useful decision.</h2></div>
+        <p>I treat analysis as a reasoning process, not a chart-making exercise. Every step should make the problem clearer and the final recommendation more defensible.</p>
+      </div>
+      <div class="process-grid">
+        <article><span>01</span><h3>Frame the problem</h3><p>Turn a broad topic into specific questions that connect analysis to a real decision.</p></article>
+        <article><span>02</span><h3>Understand the data</h3><p>Review variables, quality, coverage, and context before choosing a method or visualization.</p></article>
+        <article><span>03</span><h3>Build useful segments</h3><p>Create transparent, rule-based groups that make differences and behavior patterns easier to compare.</p></article>
+        <article><span>04</span><h3>Explore relationships</h3><p>Use KPIs and visual analysis to test thresholds, compare groups, and surface unexpected patterns.</p></article>
+        <article><span>05</span><h3>Translate patterns</h3><p>Turn outputs into plain-language insights such as usage cliffs, awareness gaps, and platform differences.</p></article>
+        <article><span>06</span><h3>Challenge the evidence</h3><p>Separate correlation from causation and identify self-reporting limits, omitted variables, and uncertainty.</p></article>
+        <article><span>07</span><h3>Recommend action</h3><p>Close the loop with practical recommendations that stakeholders can understand and use.</p></article>
+      </div>
+    </section>
+
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><p class="section-number">03 / Experience</p><h2 id="experience-title">Learn fast. Build carefully. Own the outcome.</h2></div>
+      <div class="experience-list">
+        <article class="experience-item">
+          <div><p class="date">2025 · Taiwan</p><span class="badge">Research</span></div>
+          <div><h3>Research Intern</h3><p class="company">Computer Science & Engineering Lab · Yuan Ze University</p><ul><li>Reviewed and compared technical methods with an international research team.</li><li>Translated complex findings into clear documentation and comparative visualizations.</li><li>Presented work, incorporated feedback, and iterated on research outputs.</li></ul></div>
+        </article>
+        <article class="experience-item">
+          <div><p class="date">2021–2022 · Myanmar</p><span class="badge badge-yellow">Engineering</span></div>
+          <div><h3>Software Engineer</h3><p class="company">SUNY Digital E-commerce</p><ul><li>Developed and tested e-commerce features including QR payments, city selection, and an admin dashboard.</li><li>Performed UAT, documented defects, and worked with developers through resolution and release.</li><li>Supported product-data operations and collaborated across technical and operational teams.</li></ul></div>
+        </article>
+        <article class="experience-item">
+          <div><p class="date">2022–2026 · Bangkok</p><span class="badge badge-pink">Education</span></div>
+          <div><h3>B.Sc. Computer Science</h3><p class="company">King Mongkut’s University of Technology Thonburi · English Program</p><ul><li>Built practical systems across AI, machine learning, data science, mobile, and web engineering.</li><li>Led and collaborated in Agile project teams from requirements through testing and delivery.</li></ul></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="skills section" aria-labelledby="skills-title">
+      <div class="section-heading"><p class="section-number">04 / Toolkit</p><h2 id="skills-title">Tools are useful. Judgment matters more.</h2></div>
+      <div class="skill-grid">
+        <article><span>01</span><h3>AI & ML</h3><p>PyTorch, Scikit-learn, LightGBM, XGBoost, CatBoost, YOLO, MediaPipe, Whisper, Qwen3, BiLSTM</p></article>
+        <article><span>02</span><h3>Data</h3><p>Python, SQL, Pandas, NumPy, data cleaning, exploratory analysis, feature engineering, evaluation</p></article>
+        <article><span>03</span><h3>Product Engineering</h3><p>JavaScript, React, Material UI, React Query, Node.js, Express, REST APIs, responsive web development</p></article>
+        <article><span>04</span><h3>Delivery</h3><p>Google Cloud, Docker, GitHub, Postman, Agile, testing, debugging, code review, technical documentation</p></article>
+      </div>
+    </section>
+
+    <section class="contact section" aria-labelledby="contact-title">
+      <p class="section-number">05 / Next step</p>
+      <h2 id="contact-title">Need a smarter approach to a complex problem?</h2>
+      <p>I’d love to hear about the challenge, the data, and what a useful solution could look like.</p>
+      <div class="contact-actions">
+        <a class="button button-dark" href="mailto:kaungkaung1730@gmail.com">Email me ↗</a>
+        <a class="button button-light" href="https://www.linkedin.com/in/khinkaungsanthutun/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="button button-light" href="https://github.com/Kaung101" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="year"></span> Khin Kaung San Thu Tun</p><p>Bangkok, Thailand · Open worldwide</p><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
