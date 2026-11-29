@@ -10,6 +10,7 @@ Khin Kaung San Thu Tun is a Bangkok-based Computer Science graduate from King Mo
 - LANPYA: a multi-agent career-planning application that creates structured learning roadmaps.
 - Burmese Mental Health Support: Burmese emotion classification and supportive response generation.
 - Helmet Detection: a computer-vision system trained with more than 14,000 labeled instances.
+- Hotel Performance Email Automation: an n8n workflow that classifies hotel performance with a transparent score rule and generates evidence-grounded management emails from Google Sheets data.
 - TrueTint, Voice Reminder Assistant, and Flu Shot Learning.
 
 ## Profiles

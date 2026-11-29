@@ -49,6 +49,13 @@ const projects = [
     summary: 'A vaccine-uptake prediction pipeline covering imputation, feature engineering, imbalance handling, model comparison, and optimization.',
     impact: ['26,707 respondents', '0.8632 ROC-AUC', 'Optuna optimization'],
     stack: ['LightGBM', 'XGBoost', 'CatBoost', 'SMOTE']
+  },
+  {
+    number: '08', title: 'Hotel Performance Email Automation', type: 'Workflow automation · Responsible AI', year: '2026', color: 'yellow',
+    visual: 'automation', alt: 'Workflow from hotel data to classification and a personalized performance email',
+    summary: 'An n8n workflow that reads hotel performance data, applies a transparent scoring rule, and produces personalized management emails without inventing unsupported business claims.',
+    impact: ['Google Sheets input', '85-point decision rule', 'Evidence-only AI prompts'],
+    stack: ['n8n', 'Google Sheets', 'LLM Prompting', 'Workflow Automation']
   }
 ];
 
@@ -57,7 +64,17 @@ const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 document.querySelector('#projects').innerHTML = projects.map((project) => `
   <article class="project-card ${project.color}">
     <div class="project-top"><span>${project.number}</span><span>${project.type}</span><span>${project.year}</span></div>
-    <div class="project-image"><img src="./projects/${project.image}" alt="${esc(project.alt)}" loading="lazy"></div>
+    <div class="project-image">${project.visual === 'automation' ? `
+      <div class="automation-visual" role="img" aria-label="${esc(project.alt)}">
+        <div class="automation-node"><span>01</span><strong>Hotel data</strong><small>Google Sheets</small></div>
+        <b aria-hidden="true">→</b>
+        <div class="automation-node"><span>02</span><strong>Classify</strong><small>Clear score rule</small></div>
+        <b aria-hidden="true">→</b>
+        <div class="automation-node"><span>03</span><strong>Write</strong><small>Evidence-only AI</small></div>
+        <b aria-hidden="true">→</b>
+        <div class="automation-node"><span>04</span><strong>Deliver</strong><small>Personalized email</small></div>
+      </div>
+    ` : `<img src="./projects/${project.image}" alt="${esc(project.alt)}" loading="lazy">`}</div>
     <div class="project-content">
       <h3>${project.title}</h3>
       <p>${project.summary}</p>
